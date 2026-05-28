@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>AI 咖啡新品宣傳文案產生器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f1ea;
+      padding: 40px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #5b3a29;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #8b5e3c;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 30px;
+      background: #fff7ef;
+      padding: 20px;
+      border-radius: 12px;
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>☕ AI 咖啡新品宣傳文案產生器</h1>
+  <p>輸入商品資訊後，系統會自動產生社群宣傳文案。</p>
+
+  <label>商品名稱</label>
+  <input id="name" placeholder="例如：夏日蜜桃氣泡咖啡">
+
+  <label>商品特色</label>
+  <textarea id="feature" placeholder="例如：蜜桃果香、氣泡水、濃縮咖啡"></textarea>
+
+  <label>價格</label>
+  <input id="price" placeholder="例如：95 元">
+
+  <label>活動時間</label>
+  <input id="date" placeholder="例如：2026/06/15 - 2026/06/30">
+
+  <button onclick="generatePost()">產生宣傳文案</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function generatePost() {
+  let name = document.getElementById("name").value;
+  let feature = document.getElementById("feature").value;
+  let price = document.getElementById("price").value;
+  let date = document.getElementById("date").value;
+
+  let result = `📢 宣傳標題
+${name} 新品上市！
+
+☕ IG 宣傳文案
+炎熱的天氣，就用一杯 ${name} 開啟清爽的一天。
+
+這款新品結合了 ${feature}，帶來獨特又有層次的風味體驗。
+不論是下午放鬆、朋友聚會，或是想犒賞自己的時候，都非常適合來一杯。
+
+💰 價格：${price}
+📅 活動時間：${date}
+
+✨ 行銷標語
+一口喝下屬於今天的小確幸。
+
+#新品上市 #咖啡店宣傳 #AI文案生成 #季節限定 #社群行銷`;
+
+  document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>
